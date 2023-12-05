@@ -6,7 +6,7 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/28 14:56:17 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/12/04 17:55:34 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/12/05 11:14:15 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,11 @@ void put_image(t_mlx_start *par)
 
 int mlx_exit(t_mlx_start *par, char *message , int status)
 {
-	mlx_destroy_image(par->mlx, par->img);
+	mlx_destroy_image(par->mlx, par->packman->img);
+	mlx_destroy_image(par->mlx, par->map->floor);
+	mlx_destroy_image(par->mlx, par->map->wall);
+	mlx_destroy_image(par->mlx, par->map->collectible);
+	mlx_destroy_image(par->mlx, par->map->exit);
 	mlx_destroy_window(par->mlx, par->mlx_win);
 	mlx_destroy_display(par->mlx);
 	freemap(par->map, message, status);
