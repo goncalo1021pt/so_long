@@ -6,7 +6,7 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/28 14:54:58 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/12/07 12:00:19 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/12/08 14:52:31 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,11 @@
 
 void move_packman(t_mlx_start *par, char direction)
 {
+	int x;
+	int y;
+
+	x = par->packman->x;
+	y = par->packman->y;
 	if (direction == 'a' && par->map->map[(par->packman->y - BORDER) / SCALE][(par->packman->x - MOVE_SPEED - BORDER) / SCALE] != '1')
 		if (((par->packman->y - BORDER) % SCALE) == 0 || par->map->map[(par->packman->y - BORDER) / SCALE + 1][(par->packman->x - MOVE_SPEED - BORDER) / SCALE] != '1')
 			par->packman->x -= MOVE_SPEED;
@@ -26,8 +31,11 @@ void move_packman(t_mlx_start *par, char direction)
 	if (direction == 's' && par->map->map[(par->packman->y - BORDER) / SCALE + 1][(par->packman->x - BORDER) / SCALE] != '1')
 		if (((par->packman->x - BORDER) % SCALE) == 0 || par->map->map[(par->packman->y - BORDER) / SCALE + 1][(par->packman->x - BORDER) / SCALE + 1] != '1')
 			par->packman->y += MOVE_SPEED;
-	check_collectables(par);
-	create_all(par, par->load_img);
+	if (x != par->packman->x || y != par->packman->y)
+	{
+		check_collectables(par);
+		create_all(par, par->load_img);
+	}
 }
 
 void	check_collectables(t_mlx_start *par)
