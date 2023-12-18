@@ -6,7 +6,7 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/06 09:34:40 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/12/11 16:04:46 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/12/15 10:47:20 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <stdio.h>
 # include <fcntl.h>
 
-# define LEGAL_CHARS "01CEP"
+# define LEGAL_CHARS "01CEPG"
 # define TRUE 1
 # define FALSE 0
 # define SCALE 50
@@ -124,9 +124,8 @@ void	create_img(t_img *img, t_img src, int x, int y);
 // packman
 void	find_start(t_mlx_start *par);
 void	packman_init(t_mlx_start *par);
+void	get_addr(t_mlx_start *par);
 void	render_packman(t_mlx_start *par, t_img *img);
-void	packman_rotate(t_mlx_start *par);
-void	rotate_img(t_img *src, t_img *dst);
 
 // map
 void	wall_init(t_mlx_start *par);

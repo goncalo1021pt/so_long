@@ -6,7 +6,7 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/29 10:36:37 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/12/11 16:06:54 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/12/11 20:31:16 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,45 +49,30 @@ void	packman_init(t_mlx_start *par)
 	par->packman->img[1].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_1.xpm", &par->packman->img[1].width, &par->packman->img[1].height);
 	par->packman->img[2].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_2.xpm", &par->packman->img[2].width, &par->packman->img[2].height);
 	par->packman->img[3].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_3.xpm", &par->packman->img[3].width, &par->packman->img[3].height);
-	par->packman->img[0].addr = mlx_get_data_addr(par->packman->img[0].img, &par->packman->img[0].bits_per_pixel, &par->packman->img[0].line_length, &par->packman->img[0].endian);
-	par->packman->img[1].addr = mlx_get_data_addr(par->packman->img[1].img, &par->packman->img[1].bits_per_pixel, &par->packman->img[1].line_length, &par->packman->img[1].endian);
-	par->packman->img[2].addr = mlx_get_data_addr(par->packman->img[2].img, &par->packman->img[2].bits_per_pixel, &par->packman->img[2].line_length, &par->packman->img[2].endian);
-	par->packman->img[3].addr = mlx_get_data_addr(par->packman->img[3].img, &par->packman->img[3].bits_per_pixel, &par->packman->img[3].line_length, &par->packman->img[3].endian);
-	if (par->packman->img[0].img == NULL || par->packman->img[1].img == NULL || par->packman->img[2].img == NULL || par->packman->img[3].img == NULL)
-		error_message("Error\nInvalid packman texture\n");
-	packman_rotate(par);
+	par->packman->img[4].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_4.xpm", &par->packman->img[4].width, &par->packman->img[4].height);
+	par->packman->img[5].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_5.xpm", &par->packman->img[5].width, &par->packman->img[5].height);
+	par->packman->img[6].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_6.xpm", &par->packman->img[6].width, &par->packman->img[6].height);
+	par->packman->img[7].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_7.xpm", &par->packman->img[7].width, &par->packman->img[7].height);
+	par->packman->img[8].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_8.xpm", &par->packman->img[8].width, &par->packman->img[8].height);
+	par->packman->img[9].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_9.xpm", &par->packman->img[9].width, &par->packman->img[9].height);
+	par->packman->img[10].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_10.xpm", &par->packman->img[10].width, &par->packman->img[10].height);
+	par->packman->img[11].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_11.xpm", &par->packman->img[11].width, &par->packman->img[11].height);
+	par->packman->img[12].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_12.xpm", &par->packman->img[12].width, &par->packman->img[12].height);
+	par->packman->img[13].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_13.xpm", &par->packman->img[13].width, &par->packman->img[13].height);
+	par->packman->img[14].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_14.xpm", &par->packman->img[14].width, &par->packman->img[14].height);
+	par->packman->img[15].img = mlx_xpm_file_to_image(par->mlx, "./includes/textures/packman_15.xpm", &par->packman->img[15].width, &par->packman->img[15].height);
+	get_addr(par);
 }
 
-void rotate_img(t_img *src, t_img *dst)
+void get_addr(t_mlx_start *par)
 {
-	int				x;
-	int				y;
-	unsigned int	color;
+	int	i;
 
-	x = 0;
-	while (x < src->width)
+	i = 0;
+	while (i < 16)
 	{
-		y = 0;
-		while (y < src->height)
-		{
-			color = get_pixel(src, x, y);
-			put_pixel(dst, y, src->width - x - 1, color);
-			y++;
-		}
-		x++;
-	}
-}
-
-void	packman_rotate(t_mlx_start *par)
-{
-	int	ctd;
-
-	ctd = 4;
-	while (ctd < 16)
-	{
-		par->packman->img[ctd].img = mlx_new_image(par->mlx, par->packman->img[ctd - 4].width, par->packman->img[ctd - 4].height);
-		par->packman->img[ctd].addr = mlx_get_data_addr(par->packman->img[ctd].img, &par->packman->img[ctd].bits_per_pixel, &par->packman->img[ctd].line_length, &par->packman->img[ctd].endian);
-		rotate_img(&par->packman->img[ctd - 4], &par->packman->img[ctd]);
+		par->packman->img[i].addr = mlx_get_data_addr(par->packman->img[i].img, &par->packman->img[i].bits_per_pixel, &par->packman->img[i].line_length, &par->packman->img[i].endian);
+		i++;
 	}
 }
 
@@ -96,13 +81,13 @@ void	render_packman(t_mlx_start *par, t_img *img)
 	static int	i = 0;
 	int			direction;
 
-	if (par->packman->dir == 'r')
+	if (par->packman->dir == 'r' || par->packman->dir == 's')
 		direction = 0;
-	else if (par->packman->dir == 'u')
+	else if (par->packman->dir == 'd')
 		direction = 4;
 	else if (par->packman->dir == 'l')
 		direction = 8;
-	else if (par->packman->dir == 'd')
+	else if (par->packman->dir == 'u')
 		direction = 12;
 	if (i < 10)
 		create_img(img, par->packman->img[direction], par->packman->x, par->packman->y);

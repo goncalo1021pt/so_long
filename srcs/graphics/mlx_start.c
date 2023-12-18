@@ -6,7 +6,7 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/28 14:56:17 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/12/11 14:31:17 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/12/11 20:42:27 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,11 @@
 
 int	mlx_exit(t_mlx_start *par, char *message, int status)
 {
+	int	ctd;
+
+	ctd = 0;
+	while (ctd < 16)
+		mlx_destroy_image(par->mlx, par->packman->img[ctd++].img);
 	mlx_destroy_image(par->mlx, par->load_img->img);
 	mlx_destroy_image(par->mlx, par->map->wall.img);
 	mlx_destroy_image(par->mlx, par->map->floor.img);
@@ -21,10 +26,6 @@ int	mlx_exit(t_mlx_start *par, char *message, int status)
 	mlx_destroy_image(par->mlx, par->map->exit.img);
 	mlx_destroy_image(par->mlx, par->map->boarder_vertical.img);
 	mlx_destroy_image(par->mlx, par->map->boarder_horizontal.img);
-	mlx_destroy_image(par->mlx, par->packman->img[0].img);
-	mlx_destroy_image(par->mlx, par->packman->img[1].img);
-	mlx_destroy_image(par->mlx, par->packman->img[2].img);
-	mlx_destroy_image(par->mlx, par->packman->img[3].img);
 	mlx_destroy_window(par->mlx, par->mlx_win);
 	mlx_destroy_display(par->mlx);
 	free(par->packman);
