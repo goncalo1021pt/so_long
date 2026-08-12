@@ -1,0 +1,15 @@
+# build artifacts
+*.o
+*.a
+*.d
+*.gch
+objs/
+objs_bonus/
+
+# editor / OS cruft
+.vscode/
+.DS_Store
+*:Zone.Identifier
+
+so_long
+so_long_bonus
